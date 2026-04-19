@@ -1,0 +1,23 @@
+name: OSV-Scanner Scheduled Scan
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 12 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  osv-scan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+      - name: "Run scanner"
+        uses: google/osv-scanner-action/osv-scanner-action@7222d1c7ee4f96d71d883e0d3c603f1e1705eca9 # v2.3.5
+        with:
+          scan-args: |-
+            --offline-vulnerabilities
+            --download-offline-databases
+            --lockfile requirements.txt
